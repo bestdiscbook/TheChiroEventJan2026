@@ -308,6 +308,9 @@ h1,h2,h3{text-wrap:balance}
 .field label i{font-style:normal;color:var(--red)}
 .field input[aria-invalid="true"]{border-color:var(--red);box-shadow:0 0 0 3px rgba(210,42,26,.12)}
 .form .btn{width:100%;margin-top:20px}
+.optin{display:flex;gap:10px;align-items:flex-start;margin:18px 0 4px;font-size:15px;line-height:1.45;color:var(--ink);cursor:pointer}
+.optin input{flex:none;width:20px;height:20px;margin-top:1px;accent-color:var(--navy);cursor:pointer}
+.optin small{color:var(--mute)}
 .form .fine{margin-top:14px;font-size:13px;color:var(--mute);line-height:1.5}
 .form .fine a{color:var(--navy)}
 .form .ok{display:none;text-align:center;padding:20px 4px}
@@ -637,6 +640,7 @@ footer .fine a{color:#9BA1AE}
           <div class="field full"><label for="f-source">How did you hear about us?</label><select id="f-source" name="source"><option value="">Choose one</option><option>Email</option><option>Instagram</option><option>Facebook</option><option>A colleague</option><option>Other</option></select></div>
           <div class="hp" aria-hidden="true"><label for="f-company">Company</label><input id="f-company" name="company" tabindex="-1" autocomplete="off"></div>
         </div>
+        <label class="optin" for="f-updates"><input type="checkbox" id="f-updates" name="updates" value="yes" checked><span>Send me training updates and resources from Dr. Kaplan and Dr. Bard. <small>Unsubscribe anytime.</small></span></label>
         <button class="btn btn-red" type="submit">Request my seat</button>
         <p class="err" id="f-err">That didn't go through. Please call 888-990-9660 and ask for Lacey.</p>
         <p class="fine">By submitting, you agree to be contacted about The Chiro Event by phone or email. See our <a href="privacy.html">privacy policy</a>.</p>
@@ -733,6 +737,7 @@ var FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbxuP88XmlTiswV8tD72
     if(!FORM_ENDPOINT){ box.classList.add("failed"); return; }
     var data = new URLSearchParams(new FormData(form));
     data.append("page", location.href);
+    if(!F.namedItem("updates").checked) data.append("updates", "no");
     var btn = form.querySelector("button[type=submit]"); btn.disabled = true; btn.textContent = "Sending...";
     var first = name.split(" ")[0].replace(/[<>&"]/g,"");
     var done = setTimeout(function(){
